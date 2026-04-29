@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#0f172a"/>
+  <!-- Book body -->
+  <rect x="112" y="96" width="288" height="320" rx="16" fill="#1e40af"/>
+  <!-- Spine -->
+  <rect x="112" y="96" width="40" height="320" rx="8" fill="#1d4ed8"/>
+  <!-- Text lines -->
+  <rect x="176" y="160" width="192" height="22" rx="7" fill="#bfdbfe" opacity="0.95"/>
+  <rect x="176" y="202" width="192" height="16" rx="5" fill="#93c5fd" opacity="0.75"/>
+  <rect x="176" y="232" width="152" height="16" rx="5" fill="#93c5fd" opacity="0.6"/>
+  <rect x="176" y="262" width="172" height="16" rx="5" fill="#93c5fd" opacity="0.5"/>
+  <rect x="176" y="292" width="128" height="16" rx="5" fill="#93c5fd" opacity="0.4"/>
+  <!-- AI sparkle badge -->
+  <circle cx="356" cy="356" r="72" fill="#0f172a"/>
+  <circle cx="356" cy="356" r="64" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <path d="M356 306 L367 341 L402 356 L367 371 L356 406 L345 371 L310 356 L345 341 Z" fill="#3b82f6"/>
+</svg>

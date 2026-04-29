@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Base</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#3b82f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KB">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f172a;
+      --surface:   #1e293b;
+      --surface2:  #283548;
+      --border:    #334155;
+      --text:      #e2e8f0;
+      --dim:       #94a3b8;
+      --primary:   #3b82f6;
+      --primary-h: #2563eb;
+      --success:   #22c55e;
+      --danger:    #ef4444;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .sidebar-logo {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo h1 { font-size: 0.95rem; font-weight: 700; color: var(--primary); }
+    .sidebar-logo p  { font-size: 0.72rem; color: var(--dim); margin-top: 3px; }
+
+    nav { padding: 8px 0; flex: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      cursor: pointer;
+      color: var(--dim);
+      font-size: 0.85rem;
+      border-left: 3px solid transparent;
+      transition: all 0.12s;
+      user-select: none;
+    }
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active { background: var(--surface2); color: var(--primary); border-left-color: var(--primary); }
+    .nav-icon { font-size: 1rem; width: 18px; text-align: center; }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--dim);
+    }
+    .sidebar-footer .count { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+
+    /* ── Main ── */
+    .main { flex: 1; overflow-y: auto; padding: 28px 32px; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 20px; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+
+    /* ── Forms ── */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; color: var(--dim); margin-bottom: 5px; }
+    input[type=text], input[type=url], input[type=number], textarea, select {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.12s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+    input[type=file] {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 12px;
+      color: var(--dim);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    input[type=checkbox] { width: auto; accent-color: var(--primary); }
+
+    .row { display: flex; gap: 12px; align-items: flex-end; }
+    .row .form-group { flex: 1; margin-bottom: 0; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .btn-primary  { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-h); }
+    .btn-ghost  { background: transparent; color: var(--dim); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--text); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ── Alerts ── */
+    .alert {
+      padding: 10px 14px;
+      border-radius: 7px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+    }
+    .alert-success { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); color: #86efac; }
+    .alert-error   { background: rgba(239,68,68,.1);  border: 1px solid rgba(239,68,68,.3);  color: #fca5a5; }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Result cards ── */
+    .r-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .r-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .r-content  { font-size: 0.88rem; line-height: 1.6; color: var(--text); flex: 1; white-space: pre-wrap; word-break: break-word; }
+    .r-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      background: var(--surface2);
+      color: var(--dim);
+    }
+    .badge-blue  { background: rgba(59,130,246,.18); color: #93c5fd; }
+    .badge-green { background: rgba(34,197,94,.15);  color: #86efac; }
+
+    .sim-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 9px; }
+    .sim-fill { height: 100%; background: var(--primary); border-radius: 2px; }
+
+    /* ── AI response box ── */
+    .ai-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ── Stats grid ── */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .stat-val   { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.75rem; color: var(--dim); margin-top: 3px; }
+
+    /* ── Import tabs ── */
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--dim);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-family: inherit;
+      margin-bottom: -1px;
+      transition: all .12s;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ── Empty state ── */
+    .empty { text-align: center; padding: 50px 20px; color: var(--dim); }
+    .empty .icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+    /* ── Browse header ── */
+    .browse-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 640px) {
+      .sidebar { width: 50px; }
+      .sidebar-logo, .nav-item span:last-child, .sidebar-footer .count + div { display: none; }
+      .nav-item { justify-content: center; padding: 12px; }
+      .main { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>📚 Knowledge Base</h1>
+    <p>AI-Powered Personal KB</p>
+  </div>
+  <nav>
+    <div class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span><span>Dashboard</span></div>
+    <div class="nav-item" data-view="search">  <span class="nav-icon">🔍</span><span>Search</span></div>
+    <div class="nav-item" data-view="ask">     <span class="nav-icon">🤖</span><span>Ask AI</span></div>
+    <div class="nav-item" data-view="add">     <span class="nav-icon">✏️</span><span>Add Entry</span></div>
+    <div class="nav-item" data-view="browse">  <span class="nav-icon">📋</span><span>Browse</span></div>
+    <div class="nav-item" data-view="import">  <span class="nav-icon">📥</span><span>Import</span></div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="count" id="sidebar-count">—</div>
+    <div>total entries</div>
+  </div>
+</aside>
+
+<!-- ── Main ── -->
+<main class="main">
+
+  <!-- Dashboard -->
+  <div class="view active" id="view-dashboard">
+    <h2>Dashboard</h2>
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="card">
+      <div class="card-title">🎲 Random Entry</div>
+      <div id="random-content">
+        <button class="btn btn-ghost" onclick="loadRandom()">Show random entry</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ Organize Suggestions</div>
+      <p style="font-size:.83rem;color:var(--dim);margin-bottom:12px;">Get AI tips for tagging and organizing your knowledge base.</p>
+      <button class="btn btn-primary" onclick="doOrganize()" id="org-btn">Get Suggestions</button>
+      <div id="org-result"></div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="view" id="view-search">
+    <h2>Semantic Search</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>Query</label>
+        <input type="text" id="sq" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')doSearch()">
+      </div>
+      <div class="row">
+        <div class="form-group" style="flex:0 0 110px;">
+          <label>Results</label>
+          <select id="slimit">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="doSearch()" id="s-btn">🔍 Search</button>
+      </div>
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- Ask AI -->
+  <div class="view" id="view-ask">
+    <h2>Ask AI</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>Your question</label>
+        <textarea id="ask-q" placeholder="Ask anything — the AI will search your knowledge base for context…" rows="5"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="doAsk()" id="ask-btn">🤖 Ask</button>
+    </div>
+    <div id="ask-result"></div>
+  </div>
+
+  <!-- Add Entry -->
+  <div class="view" id="view-add">
+    <h2>Add Entry</h2>
+    <div class="card">
+      <div id="add-alert"></div>
+      <div class="form-group">
+        <label>Content</label>
+        <textarea id="add-c" placeholder="Paste or type the knowledge you want to save…" rows="9"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tags <span style="color:var(--dim)">(optional, comma-separated)</span></label>
+        <input type="text" id="add-t" placeholder="e.g. python, research, ideas">
+      </div>
+      <button class="btn btn-primary" onclick="doAdd()" id="add-btn">✅ Save</button>
+    </div>
+  </div>
+
+  <!-- Browse -->
+  <div class="view" id="view-browse">
+    <h2>Browse Entries</h2>
+    <div class="browse-header">
+      <div class="row" style="gap:8px;align-items:center;">
+        <label style="margin:0;white-space:nowrap;font-size:.8rem;color:var(--dim);">Show</label>
+        <select id="blimit" onchange="loadBrowse()" style="width:75px;">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="loadBrowse()">↻ Refresh</button>
+    </div>
+    <div id="browse-list"></div>
+  </div>
+
+  <!-- Import -->
+  <div class="view" id="view-import">
+    <h2>Import</h2>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('url',this)">🔗 URL</button>
+      <button class="tab-btn" onclick="switchTab('file',this)">📄 File</button>
+      <button class="tab-btn" onclick="switchTab('sum',this)">📝 Summarize</button>
+    </div>
+
+    <!-- URL tab -->
+    <div class="tab-pane active" id="tab-url">
+      <div class="card">
+        <div id="url-alert"></div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="url" id="imp-url" placeholder="https://…">
+        </div>
+        <div class="form-group">
+          <label>Tags <span style="color:var(--dim)">(optional)</span></label>
+          <input type="text" id="imp-url-tags" placeholder="e.g. article, web">
+        </div>
+        <button class="btn btn-primary" onclick="doImportURL()" id="url-btn">📥 Import</button>
+      </div>
+    </div>
+
+    <!-- File tab -->
+    <div class="tab-pane" id="tab-file">
+      <div class="card">
+        <div id="file-alert"></div>
+        <div class="form-group">
+          <label>File <span style="color:var(--dim)">(.md / .txt / .csv)</span></label>
+          <input type="file" id="imp-file" accept=".md,.txt,.csv" onchange="onFileChange(this)">
+        </div>
+        <div class="form-group">
+          <label>Tags <span style="color:var(--dim)">(optional)</span></label>
+          <input type="text" id="imp-file-tags" placeholder="e.g. notes, imported">
+        </div>
+        <div id="csv-opts" style="display:none;">
+          <div class="form-group">
+            <label>CSV column name</label>
+            <input type="text" id="csv-col" placeholder="content" value="content">
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" id="csv-sep"> Import each row as a separate entry
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="doImportFile()" id="file-btn">📥 Import</button>
+      </div>
+    </div>
+
+    <!-- Summarize tab -->
+    <div class="tab-pane" id="tab-sum">
+      <div class="card">
+        <div class="form-group">
+          <label>Topic</label>
+          <input type="text" id="sum-topic" placeholder="Enter a topic to find & summarize…">
+        </div>
+        <button class="btn btn-primary" onclick="doSummarize()" id="sum-btn">📝 Summarize</button>
+        <div id="sum-result"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ── Navigation ───────────────────────────────────────────────────────────────
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('view-' + item.dataset.view).classList.add('active');
+    if (item.dataset.view === 'browse')    loadBrowse();
+    if (item.dataset.view === 'dashboard') loadStats();
+  });
+});
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function onFileChange(input) {
+  const isCsv = input.files[0]?.name.toLowerCase().endsWith('.csv');
+  document.getElementById('csv-opts').style.display = isCsv ? 'block' : 'none';
+}
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function setBtn(id, html) { document.getElementById(id).innerHTML = html; }
+function disBtn(id, v)    { document.getElementById(id).disabled = v; }
+
+function alert$(id, msg, type) {
+  document.getElementById(id).innerHTML = msg
+    ? `<div class="alert alert-${type}">${msg}</div>` : '';
+}
+
+async function api(method, path, body) {
+  const opts = { method, headers: {} };
+  if (body instanceof FormData) {
+    opts.body = body;
+  } else if (body) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+  return data;
+}
+
+function metaHtml(e) {
+  const parts = [];
+  if (e.id)          parts.push(`ID: ${e.id}`);
+  if (e.created_at)  parts.push(`📅 ${new Date(e.created_at).toLocaleDateString('ja-JP')}`);
+  if (e.source)      parts.push(`📎 ${esc(e.source)}`);
+  if (e.source_type) parts.push(`<span class="badge">${esc(e.source_type)}</span>`);
+  if (e.tags)        parts.push(`<span class="badge badge-green">🏷️ ${esc(e.tags)}</span>`);
+  return `<div class="r-meta">${parts.join('')}</div>`;
+}
+
+// ── Stats ────────────────────────────────────────────────────────────────────
+async function loadStats() {
+  try {
+    const d = await api('GET', '/api/stats');
+    document.getElementById('sidebar-count').textContent = d.total_entries;
+    const cards = [
+      `<div class="stat-card"><div class="stat-val">${d.total_entries}</div><div class="stat-label">Total Entries</div></div>`,
+      ...Object.entries(d.by_type || {}).map(([t, c]) =>
+        `<div class="stat-card"><div class="stat-val">${c}</div><div class="stat-label">${esc(t)}</div></div>`)
+    ];
+    document.getElementById('stats-grid').innerHTML = cards.join('');
+  } catch {}
+}
+
+// ── Random ───────────────────────────────────────────────────────────────────
+async function loadRandom() {
+  const c = document.getElementById('random-content');
+  try {
+    const e = await api('GET', '/api/entries/random');
+    c.innerHTML = `
+      <div class="r-content">${esc(e.content)}</div>
+      ${metaHtml(e)}
+      <div style="margin-top:12px;">
+        <button class="btn btn-ghost btn-sm" onclick="loadRandom()">🎲 Another</button>
+      </div>`;
+  } catch (err) {
+    c.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  }
+}
+
+// ── Search ────────────────────────────────────────────────────────────────────
+async function doSearch() {
+  const query = document.getElementById('sq').value.trim();
+  if (!query) return;
+  const top_k = parseInt(document.getElementById('slimit').value);
+
+  disBtn('s-btn', true);
+  setBtn('s-btn', '<span class="spinner"></span> Searching…');
+
+  try {
+    const d = await api('POST', '/api/search', { query, top_k });
+    const c = document.getElementById('search-results');
+
+    if (!d.results?.length) {
+      c.innerHTML = `<div class="empty"><div class="icon">🔍</div><p>No results for "${esc(query)}"</p></div>`;
+      return;
+    }
+
+    c.innerHTML = d.results.map(r => `
+      <div class="r-card">
+        <div class="r-card-top">
+          <div class="r-content">${esc(r.content.slice(0,300))}${r.content.length>300?'…':''}</div>
+          <span class="badge badge-blue">${(r.similarity*100).toFixed(0)}%</span>
+        </div>
+        <div class="sim-bar"><div class="sim-fill" style="width:${Math.min(r.similarity*100,100)}%"></div></div>
+        ${metaHtml(r)}
+      </div>`).join('');
+  } catch (err) {
+    document.getElementById('search-results').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  } finally {
+    disBtn('s-btn', false);
+    setBtn('s-btn', '🔍 Search');
+  }
+}
+
+// ── Ask AI ────────────────────────────────────────────────────────────────────
+async function doAsk() {
+  const question = document.getElementById('ask-q').value.trim();
+  if (!question) return;
+
+  disBtn('ask-btn', true);
+  setBtn('ask-btn', '<span class="spinner"></span> Thinking…');
+  document.getElementById('ask-result').innerHTML = '';
+
+  try {
+    const d = await api('POST', '/api/ask', { question });
+    const srcHtml = d.sources?.length
+      ? `<div style="margin-top:10px;font-size:.78rem;color:var(--dim);">
+           Sources (${d.relevant_count} entries referenced):
+           <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;">
+             ${d.sources.map(s=>`<span class="badge">${esc(s)}</span>`).join('')}
+           </div>
+         </div>` : '';
+    document.getElementById('ask-result').innerHTML = `<div class="ai-box">${esc(d.answer)}</div>${srcHtml}`;
+  } catch (err) {
+    document.getElementById('ask-result').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  } finally {
+    disBtn('ask-btn', false);
+    setBtn('ask-btn', '🤖 Ask');
+  }
+}
+
+// ── Add ───────────────────────────────────────────────────────────────────────
+async function doAdd() {
+  const content = document.getElementById('add-c').value.trim();
+  const tags    = document.getElementById('add-t').value.trim() || null;
+
+  if (!content) { alert$('add-alert', 'Content cannot be empty.', 'error'); return; }
+
+  disBtn('add-btn', true);
+  setBtn('add-btn', '<span class="spinner"></span> Saving…');
+  alert$('add-alert', '', '');
+
+  try {
+    const d = await api('POST', '/api/add', { content, tags });
+    alert$('add-alert', `✅ Saved (ID: ${d.id})`, 'success');
+    document.getElementById('add-c').value = '';
+    document.getElementById('add-t').value = '';
+    loadStats();
+  } catch (err) {
+    alert$('add-alert', err.message, 'error');
+  } finally {
+    disBtn('add-btn', false);
+    setBtn('add-btn', '✅ Save');
+  }
+}
+
+// ── Browse ────────────────────────────────────────────────────────────────────
+async function loadBrowse() {
+  const limit = document.getElementById('blimit').value;
+  const c = document.getElementById('browse-list');
+  c.innerHTML = '<div style="color:var(--dim);text-align:center;padding:20px;">Loading…</div>';
+
+  try {
+    const d = await api('GET', `/api/entries?limit=${limit}`);
+
+    if (!d.entries?.length) {
+      c.innerHTML = `<div class="empty"><div class="icon">📚</div><p>No entries yet. Add some knowledge!</p></div>`;
+      return;
+    }
+
+    c.innerHTML = d.entries.map(e => `
+      <div class="r-card" id="entry-${e.id}">
+        <div class="r-card-top">
+          <div class="r-content">${esc(e.content.slice(0,250))}${e.content.length>250?'…':''}</div>
+          <button class="btn btn-danger btn-sm" onclick="deleteEntry(${e.id})" style="flex-shrink:0;">🗑️</button>
+        </div>
+        ${metaHtml(e)}
+      </div>`).join('');
+  } catch (err) {
+    c.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+  }
+}
+
+async function deleteEntry(id) {
+  if (!confirm(`Entry ${id} を削除しますか？`)) return;
+  try {
+    await api('DELETE', `/api/entries/${id}`);
+    document.getElementById(`entry-${id}`)?.remove();
+    loadStats();
+  } catch (err) {
+    alert('削除失敗: ' + err.message);
+  }
+}
+
+// ── Organize ──────────────────────────────────────────────────────────────────
+async function doOrganize() {
+  disBtn('org-btn', true);
+  setBtn('org-btn', '<span class="spinner"></span> Analyzing…');
+  document.getElementById('org-result').innerHTML = '';
+
+  try {
+    const d = await api('POST', '/api/organize');
+    document.getElementById('org-result').innerHTML = `<div class="ai-box" style="margin-top:14px;">${esc(d.suggestions)}</div>`;
+  } catch (err) {
+    document.getElementById('org-result').innerHTML = `<div class="alert alert-error" style="margin-top:14px;">${err.message}</div>`;
+  } finally {
+    disBtn('org-btn', false);
+    setBtn('org-btn', '✨ Get Suggestions');
+  }
+}
+
+// ── Import URL ────────────────────────────────────────────────────────────────
+async function doImportURL() {
+  const url  = document.getElementById('imp-url').value.trim();
+  const tags = document.getElementById('imp-url-tags').value.trim() || null;
+  if (!url) return;
+
+  disBtn('url-btn', true);
+  setBtn('url-btn', '<span class="spinner"></span> Importing…');
+  alert$('url-alert', '', '');
+
+  try {
+    const d = await api('POST', '/api/import-url', { url, tags });
+    alert$('url-alert', `✅ Imported (ID: ${d.id})`, 'success');
+    document.getElementById('imp-url').value = '';
+    loadStats();
+  } catch (err) {
+    alert$('url-alert', err.message, 'error');
+  } finally {
+    disBtn('url-btn', false);
+    setBtn('url-btn', '📥 Import');
+  }
+}
+
+// ── Import File ───────────────────────────────────────────────────────────────
+async function doImportFile() {
+  const fileInput = document.getElementById('imp-file');
+  if (!fileInput.files[0]) return;
+
+  const tags       = document.getElementById('imp-file-tags').value.trim() || null;
+  const csvColumn  = document.getElementById('csv-col').value.trim();
+  const csvSep     = document.getElementById('csv-sep').checked;
+
+  disBtn('file-btn', true);
+  setBtn('file-btn', '<span class="spinner"></span> Importing…');
+  alert$('file-alert', '', '');
+
+  const form = new FormData();
+  form.append('file', fileInput.files[0]);
+  if (tags)      form.append('tags', tags);
+  if (csvColumn) form.append('csv_column', csvColumn);
+  form.append('csv_separate', String(csvSep));
+
+  try {
+    const d = await api('POST', '/api/import-file', form);
+    alert$('file-alert', `✅ ${d.count} entry/entries imported`, 'success');
+    fileInput.value = '';
+    loadStats();
+  } catch (err) {
+    alert$('file-alert', err.message, 'error');
+  } finally {
+    disBtn('file-btn', false);
+    setBtn('file-btn', '📥 Import');
+  }
+}
+
+// ── Summarize ─────────────────────────────────────────────────────────────────
+async function doSummarize() {
+  const topic = document.getElementById('sum-topic').value.trim();
+  if (!topic) return;
+
+  disBtn('sum-btn', true);
+  setBtn('sum-btn', '<span class="spinner"></span> Summarizing…');
+  document.getElementById('sum-result').innerHTML = '';
+
+  try {
+    const d = await api('POST', '/api/summarize', { topic });
+    document.getElementById('sum-result').innerHTML = `
+      <div class="ai-box" style="margin-top:14px;">${esc(d.summary)}</div>
+      <div style="margin-top:7px;font-size:.78rem;color:var(--dim);">${d.source_count} entries referenced</div>`;
+  } catch (err) {
+    document.getElementById('sum-result').innerHTML = `<div class="alert alert-error" style="margin-top:14px;">${err.message}</div>`;
+  } finally {
+    disBtn('sum-btn', false);
+    setBtn('sum-btn', '📝 Summarize');
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadStats();
+</script>
+</body>
+</html>

@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Knowledge Base data (SQLite DB - do not commit)
+data/
