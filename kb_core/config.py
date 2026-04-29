@@ -15,6 +15,9 @@ DB_PATH = DATA_DIR / "knowledge_base.db"
 # API Configuration
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
+# Database — PostgreSQL on Railway (DATABASE_URL set), SQLite locally
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 # Embedding Configuration
 EMBEDDING_MODEL = "models/gemini-embedding-001"
 EMBEDDING_DIMENSION = 768
