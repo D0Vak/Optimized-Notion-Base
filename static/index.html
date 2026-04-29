@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knowledge Base</title>
+  <title>ナレッジベース</title>
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#3b82f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,7 +27,8 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI',
+                   'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       display: flex;
@@ -35,7 +36,7 @@
       overflow: hidden;
     }
 
-    /* ── Sidebar ── */
+    /* ── サイドバー ── */
     .sidebar {
       width: 220px;
       background: var(--surface);
@@ -43,14 +44,33 @@
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      padding: 0;
     }
     .sidebar-logo {
-      padding: 20px 18px 16px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border);
+    }
+    .sidebar-logo-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
     }
     .sidebar-logo h1 { font-size: 0.95rem; font-weight: 700; color: var(--primary); }
     .sidebar-logo p  { font-size: 0.72rem; color: var(--dim); margin-top: 3px; }
+    #lang-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--dim);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      flex-shrink: 0;
+      transition: all .12s;
+    }
+    #lang-btn:hover { color: var(--text); border-color: var(--primary); }
 
     nav { padding: 8px 0; flex: 1; }
     .nav-item {
@@ -77,7 +97,7 @@
     }
     .sidebar-footer .count { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
 
-    /* ── Main ── */
+    /* ── メインコンテンツ ── */
     .main { flex: 1; overflow-y: auto; padding: 28px 32px; }
 
     .view { display: none; }
@@ -85,7 +105,7 @@
 
     h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 20px; }
 
-    /* ── Cards ── */
+    /* ── カード ── */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -95,7 +115,7 @@
     }
     .card-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
 
-    /* ── Forms ── */
+    /* ── フォーム ── */
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.8rem; color: var(--dim); margin-bottom: 5px; }
     input[type=text], input[type=url], input[type=number], textarea, select {
@@ -111,7 +131,7 @@
       transition: border-color 0.12s;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
     input[type=file] {
       width: 100%;
       background: var(--surface2);
@@ -127,7 +147,7 @@
     .row { display: flex; gap: 12px; align-items: flex-end; }
     .row .form-group { flex: 1; margin-bottom: 0; }
 
-    /* ── Buttons ── */
+    /* ── ボタン ── */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -151,7 +171,7 @@
     .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* ── Alerts ── */
+    /* ── アラート ── */
     .alert {
       padding: 10px 14px;
       border-radius: 7px;
@@ -161,7 +181,7 @@
     .alert-success { background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.3); color: #86efac; }
     .alert-error   { background: rgba(239,68,68,.1);  border: 1px solid rgba(239,68,68,.3);  color: #fca5a5; }
 
-    /* ── Spinner ── */
+    /* ── スピナー ── */
     .spinner {
       display: inline-block;
       width: 14px; height: 14px;
@@ -172,7 +192,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── Result cards ── */
+    /* ── 結果カード ── */
     .r-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -181,7 +201,7 @@
       margin-bottom: 10px;
     }
     .r-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .r-content  { font-size: 0.88rem; line-height: 1.6; color: var(--text); flex: 1; white-space: pre-wrap; word-break: break-word; }
+    .r-content  { font-size: 0.88rem; line-height: 1.7; color: var(--text); flex: 1; white-space: pre-wrap; word-break: break-word; }
     .r-meta {
       display: flex;
       flex-wrap: wrap;
@@ -204,7 +224,7 @@
     .sim-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 9px; }
     .sim-fill { height: 100%; background: var(--primary); border-radius: 2px; }
 
-    /* ── AI response box ── */
+    /* ── AI 回答ボックス ── */
     .ai-box {
       background: var(--surface2);
       border: 1px solid var(--border);
@@ -212,12 +232,12 @@
       padding: 18px;
       margin-top: 14px;
       font-size: 0.9rem;
-      line-height: 1.75;
+      line-height: 1.8;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* ── Stats grid ── */
+    /* ── 統計グリッド ── */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 12px; margin-bottom: 20px; }
     .stat-card {
       background: var(--surface);
@@ -228,7 +248,7 @@
     .stat-val   { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
     .stat-label { font-size: 0.75rem; color: var(--dim); margin-top: 3px; }
 
-    /* ── Import tabs ── */
+    /* ── インポートタブ ── */
     .tab-bar {
       display: flex;
       border-bottom: 1px solid var(--border);
@@ -250,14 +270,12 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* ── Empty state ── */
+    /* ── 空状態 ── */
     .empty { text-align: center; padding: 50px 20px; color: var(--dim); }
     .empty .icon { font-size: 2.5rem; margin-bottom: 10px; }
 
-    /* ── Browse header ── */
     .browse-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 
-    /* ── Scrollbar ── */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -272,60 +290,65 @@
 </head>
 <body>
 
-<!-- ── Sidebar ── -->
+<!-- ── サイドバー ── -->
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <h1>📚 Knowledge Base</h1>
-    <p>AI-Powered Personal KB</p>
+    <div class="sidebar-logo-top">
+      <div>
+        <h1 data-i18n="appName">📚 ナレッジベース</h1>
+        <p data-i18n="appSubtitle">AI搭載 個人知識管理</p>
+      </div>
+      <button id="lang-btn" onclick="toggleLang()">🌐 EN</button>
+    </div>
   </div>
   <nav>
-    <div class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span><span>Dashboard</span></div>
-    <div class="nav-item" data-view="search">  <span class="nav-icon">🔍</span><span>Search</span></div>
-    <div class="nav-item" data-view="ask">     <span class="nav-icon">🤖</span><span>Ask AI</span></div>
-    <div class="nav-item" data-view="add">     <span class="nav-icon">✏️</span><span>Add Entry</span></div>
-    <div class="nav-item" data-view="browse">  <span class="nav-icon">📋</span><span>Browse</span></div>
-    <div class="nav-item" data-view="import">  <span class="nav-icon">📥</span><span>Import</span></div>
+    <div class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span><span data-i18n="navDashboard">ダッシュボード</span></div>
+    <div class="nav-item" data-view="search">  <span class="nav-icon">🔍</span><span data-i18n="navSearch">検索</span></div>
+    <div class="nav-item" data-view="ask">     <span class="nav-icon">🤖</span><span data-i18n="navAsk">AIに質問</span></div>
+    <div class="nav-item" data-view="add">     <span class="nav-icon">✏️</span><span data-i18n="navAdd">追加</span></div>
+    <div class="nav-item" data-view="browse">  <span class="nav-icon">📋</span><span data-i18n="navBrowse">一覧</span></div>
+    <div class="nav-item" data-view="import">  <span class="nav-icon">📥</span><span data-i18n="navImport">インポート</span></div>
   </nav>
   <div class="sidebar-footer">
     <div class="count" id="sidebar-count">—</div>
-    <div>total entries</div>
+    <div data-i18n="sidebarEntries">件のエントリ</div>
   </div>
 </aside>
 
-<!-- ── Main ── -->
+<!-- ── メインコンテンツ ── -->
 <main class="main">
 
-  <!-- Dashboard -->
+  <!-- ダッシュボード -->
   <div class="view active" id="view-dashboard">
-    <h2>Dashboard</h2>
+    <h2 data-i18n="titleDashboard">ダッシュボード</h2>
     <div class="stats-grid" id="stats-grid"></div>
 
     <div class="card">
-      <div class="card-title">🎲 Random Entry</div>
+      <div class="card-title" data-i18n="cardRandom">🎲 ランダムエントリ</div>
       <div id="random-content">
-        <button class="btn btn-ghost" onclick="loadRandom()">Show random entry</button>
+        <button class="btn btn-ghost" onclick="loadRandom()" data-i18n="btnShowRandom">ランダムに表示</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">✨ Organize Suggestions</div>
-      <p style="font-size:.83rem;color:var(--dim);margin-bottom:12px;">Get AI tips for tagging and organizing your knowledge base.</p>
-      <button class="btn btn-primary" onclick="doOrganize()" id="org-btn">Get Suggestions</button>
+      <div class="card-title" data-i18n="cardOrganize">✨ 整理提案</div>
+      <p style="font-size:.83rem;color:var(--dim);margin-bottom:12px;" data-i18n="descOrganize">タグ付けや整理についてのAIアドバイスを取得します。</p>
+      <button class="btn btn-primary" onclick="doOrganize()" id="org-btn" data-i18n="btnGetSuggestions">提案を取得</button>
       <div id="org-result"></div>
     </div>
   </div>
 
-  <!-- Search -->
+  <!-- 検索 -->
   <div class="view" id="view-search">
-    <h2>Semantic Search</h2>
+    <h2 data-i18n="titleSearch">セマンティック検索</h2>
     <div class="card">
       <div class="form-group">
-        <label>Query</label>
-        <input type="text" id="sq" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')doSearch()">
+        <label data-i18n="labelQuery">検索クエリ</label>
+        <input type="text" id="sq" data-i18n-ph="phQuery" placeholder="何を探していますか？" onkeydown="if(event.key==='Enter')doSearch()">
       </div>
       <div class="row">
         <div class="form-group" style="flex:0 0 110px;">
-          <label>Results</label>
+          <label data-i18n="labelResults">表示件数</label>
           <select id="slimit">
             <option value="3">3</option>
             <option value="5" selected>5</option>
@@ -333,120 +356,120 @@
             <option value="20">20</option>
           </select>
         </div>
-        <button class="btn btn-primary" onclick="doSearch()" id="s-btn">🔍 Search</button>
+        <button class="btn btn-primary" onclick="doSearch()" id="s-btn" data-i18n="btnSearch">🔍 検索</button>
       </div>
     </div>
     <div id="search-results"></div>
   </div>
 
-  <!-- Ask AI -->
+  <!-- AIに質問 -->
   <div class="view" id="view-ask">
-    <h2>Ask AI</h2>
+    <h2 data-i18n="titleAsk">AIに質問</h2>
     <div class="card">
       <div class="form-group">
-        <label>Your question</label>
-        <textarea id="ask-q" placeholder="Ask anything — the AI will search your knowledge base for context…" rows="5"></textarea>
+        <label data-i18n="labelQuestion">質問内容</label>
+        <textarea id="ask-q" data-i18n-ph="phQuestion" placeholder="何でも質問してください。ナレッジベースを参照してAIが回答します…" rows="5"></textarea>
       </div>
-      <button class="btn btn-primary" onclick="doAsk()" id="ask-btn">🤖 Ask</button>
+      <button class="btn btn-primary" onclick="doAsk()" id="ask-btn" data-i18n="btnAsk">🤖 質問する</button>
     </div>
     <div id="ask-result"></div>
   </div>
 
-  <!-- Add Entry -->
+  <!-- エントリを追加 -->
   <div class="view" id="view-add">
-    <h2>Add Entry</h2>
+    <h2 data-i18n="titleAdd">エントリを追加</h2>
     <div class="card">
       <div id="add-alert"></div>
       <div class="form-group">
-        <label>Content</label>
-        <textarea id="add-c" placeholder="Paste or type the knowledge you want to save…" rows="9"></textarea>
+        <label data-i18n="labelContent">内容</label>
+        <textarea id="add-c" data-i18n-ph="phContent" placeholder="保存したい知識を入力または貼り付けてください…" rows="9"></textarea>
       </div>
       <div class="form-group">
-        <label>Tags <span style="color:var(--dim)">(optional, comma-separated)</span></label>
-        <input type="text" id="add-t" placeholder="e.g. python, research, ideas">
+        <label><span data-i18n="labelTags">タグ</span> <span style="color:var(--dim)" data-i18n="tagsHint">（任意・カンマ区切り）</span></label>
+        <input type="text" id="add-t" data-i18n-ph="phTags" placeholder="例：python、研究、アイデア">
       </div>
-      <button class="btn btn-primary" onclick="doAdd()" id="add-btn">✅ Save</button>
+      <button class="btn btn-primary" onclick="doAdd()" id="add-btn" data-i18n="btnSave">✅ 保存</button>
     </div>
   </div>
 
-  <!-- Browse -->
+  <!-- 一覧 -->
   <div class="view" id="view-browse">
-    <h2>Browse Entries</h2>
+    <h2 data-i18n="titleBrowse">エントリ一覧</h2>
     <div class="browse-header">
       <div class="row" style="gap:8px;align-items:center;">
-        <label style="margin:0;white-space:nowrap;font-size:.8rem;color:var(--dim);">Show</label>
-        <select id="blimit" onchange="loadBrowse()" style="width:75px;">
+        <label style="margin:0;white-space:nowrap;font-size:.8rem;color:var(--dim);" data-i18n="labelShow">表示件数</label>
+        <select id="blimit" onchange="loadBrowse()" style="width:80px;">
           <option value="10">10</option>
           <option value="20" selected>20</option>
           <option value="50">50</option>
           <option value="100">100</option>
         </select>
       </div>
-      <button class="btn btn-ghost btn-sm" onclick="loadBrowse()">↻ Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadBrowse()" data-i18n="btnRefresh">↻ 更新</button>
     </div>
     <div id="browse-list"></div>
   </div>
 
-  <!-- Import -->
+  <!-- インポート -->
   <div class="view" id="view-import">
-    <h2>Import</h2>
+    <h2 data-i18n="titleImport">インポート</h2>
     <div class="tab-bar">
-      <button class="tab-btn active" onclick="switchTab('url',this)">🔗 URL</button>
-      <button class="tab-btn" onclick="switchTab('file',this)">📄 File</button>
-      <button class="tab-btn" onclick="switchTab('sum',this)">📝 Summarize</button>
+      <button class="tab-btn active" onclick="switchTab('url',this)" data-i18n="tabURL">🔗 URL</button>
+      <button class="tab-btn" onclick="switchTab('file',this)" data-i18n="tabFile">📄 ファイル</button>
+      <button class="tab-btn" onclick="switchTab('sum',this)" data-i18n="tabSummarize">📝 要約</button>
     </div>
 
-    <!-- URL tab -->
+    <!-- URL タブ -->
     <div class="tab-pane active" id="tab-url">
       <div class="card">
         <div id="url-alert"></div>
         <div class="form-group">
-          <label>URL</label>
+          <label data-i18n="labelURL">URL</label>
           <input type="url" id="imp-url" placeholder="https://…">
         </div>
         <div class="form-group">
-          <label>Tags <span style="color:var(--dim)">(optional)</span></label>
-          <input type="text" id="imp-url-tags" placeholder="e.g. article, web">
+          <label data-i18n="labelTagsOpt">タグ（任意）</label>
+          <input type="text" id="imp-url-tags" data-i18n-ph="phURLTags" placeholder="例：記事、参考資料">
         </div>
-        <button class="btn btn-primary" onclick="doImportURL()" id="url-btn">📥 Import</button>
+        <button class="btn btn-primary" onclick="doImportURL()" id="url-btn" data-i18n="btnImport">📥 インポート</button>
       </div>
     </div>
 
-    <!-- File tab -->
+    <!-- ファイル タブ -->
     <div class="tab-pane" id="tab-file">
       <div class="card">
         <div id="file-alert"></div>
         <div class="form-group">
-          <label>File <span style="color:var(--dim)">(.md / .txt / .csv)</span></label>
+          <label data-i18n="labelFile">ファイル（.md / .txt / .csv）</label>
           <input type="file" id="imp-file" accept=".md,.txt,.csv" onchange="onFileChange(this)">
         </div>
         <div class="form-group">
-          <label>Tags <span style="color:var(--dim)">(optional)</span></label>
-          <input type="text" id="imp-file-tags" placeholder="e.g. notes, imported">
+          <label data-i18n="labelTagsOpt">タグ（任意）</label>
+          <input type="text" id="imp-file-tags" data-i18n-ph="phFileTags" placeholder="例：メモ、インポート">
         </div>
         <div id="csv-opts" style="display:none;">
           <div class="form-group">
-            <label>CSV column name</label>
+            <label data-i18n="labelCsvColumn">CSVの列名</label>
             <input type="text" id="csv-col" placeholder="content" value="content">
           </div>
           <div class="form-group">
             <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
-              <input type="checkbox" id="csv-sep"> Import each row as a separate entry
+              <input type="checkbox" id="csv-sep"> <span data-i18n="labelCsvSep">各行を個別のエントリとして取り込む</span>
             </label>
           </div>
         </div>
-        <button class="btn btn-primary" onclick="doImportFile()" id="file-btn">📥 Import</button>
+        <button class="btn btn-primary" onclick="doImportFile()" id="file-btn" data-i18n="btnImport">📥 インポート</button>
       </div>
     </div>
 
-    <!-- Summarize tab -->
+    <!-- 要約 タブ -->
     <div class="tab-pane" id="tab-sum">
       <div class="card">
         <div class="form-group">
-          <label>Topic</label>
-          <input type="text" id="sum-topic" placeholder="Enter a topic to find & summarize…">
+          <label data-i18n="labelTopic">トピック</label>
+          <input type="text" id="sum-topic" data-i18n-ph="phTopic" placeholder="要約するトピックを入力…">
         </div>
-        <button class="btn btn-primary" onclick="doSummarize()" id="sum-btn">📝 Summarize</button>
+        <button class="btn btn-primary" onclick="doSummarize()" id="sum-btn" data-i18n="btnSummarize">📝 要約する</button>
         <div id="sum-result"></div>
       </div>
     </div>
@@ -455,7 +478,201 @@
 </main>
 
 <script>
-// ── Navigation ───────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   翻訳辞書（日本語 / English）
+═══════════════════════════════════════════════════════ */
+const LANG = {
+  ja: {
+    appName:        '📚 ナレッジベース',
+    appSubtitle:    'AI搭載 個人知識管理',
+    langToggle:     '🌐 EN',
+    navDashboard:   'ダッシュボード',
+    navSearch:      '検索',
+    navAsk:         'AIに質問',
+    navAdd:         '追加',
+    navBrowse:      '一覧',
+    navImport:      'インポート',
+    sidebarEntries: '件のエントリ',
+
+    titleDashboard:  'ダッシュボード',
+    cardRandom:      '🎲 ランダムエントリ',
+    btnShowRandom:   'ランダムに表示',
+    btnAnother:      '🎲 別のエントリ',
+    cardOrganize:    '✨ 整理提案',
+    descOrganize:    'タグ付けや整理についてのAIアドバイスを取得します。',
+    btnGetSuggestions:'提案を取得',
+    btnAnalyzing:    '分析中…',
+    statTotalLabel:  'エントリ合計',
+
+    titleSearch:   'セマンティック検索',
+    labelQuery:    '検索クエリ',
+    phQuery:       '何を探していますか？',
+    labelResults:  '表示件数',
+    btnSearch:     '🔍 検索',
+    btnSearching:  '検索中…',
+    msgNoResults:  '「{q}」の検索結果はありません',
+
+    titleAsk:        'AIに質問',
+    labelQuestion:   '質問内容',
+    phQuestion:      '何でも質問してください。ナレッジベースを参照してAIが回答します…',
+    btnAsk:          '🤖 質問する',
+    btnThinking:     '考え中…',
+    sourcesLabel:    '参照元（{n}件のエントリを参照）：',
+
+    titleAdd:        'エントリを追加',
+    labelContent:    '内容',
+    phContent:       '保存したい知識を入力または貼り付けてください…',
+    labelTags:       'タグ',
+    tagsHint:        '（任意・カンマ区切り）',
+    phTags:          '例：python、研究、アイデア',
+    btnSave:         '✅ 保存',
+    btnSaving:       '保存中…',
+    msgSaved:        '✅ 保存しました（ID: {id}）',
+    msgEmptyContent: '内容を入力してください。',
+
+    titleBrowse:      'エントリ一覧',
+    labelShow:        '表示件数',
+    btnRefresh:       '↻ 更新',
+    msgLoading:       '読み込み中…',
+    msgNoEntries:     'エントリがありません。知識を追加してください！',
+    msgDeleteConfirm: 'エントリ {id} を削除しますか？',
+    msgDeleteFail:    '削除に失敗しました: ',
+
+    titleImport:      'インポート',
+    tabURL:           '🔗 URL',
+    tabFile:          '📄 ファイル',
+    tabSummarize:     '📝 要約',
+    labelURL:         'URL',
+    labelTagsOpt:     'タグ（任意）',
+    phURLTags:        '例：記事、参考資料',
+    btnImport:        '📥 インポート',
+    btnImporting:     'インポート中…',
+    msgImported:      '✅ インポートしました（ID: {id}）',
+    labelFile:        'ファイル（.md / .txt / .csv）',
+    phFileTags:       '例：メモ、インポート',
+    labelCsvColumn:   'CSVの列名',
+    labelCsvSep:      '各行を個別のエントリとして取り込む',
+    msgImportedCount: '✅ {n}件インポートしました',
+    labelTopic:       'トピック',
+    phTopic:          '要約するトピックを入力…',
+    btnSummarize:     '📝 要約する',
+    btnSummarizing:   '要約中…',
+    msgSourceCount:   '{n}件のエントリを参照',
+  },
+  en: {
+    appName:        '📚 Knowledge Base',
+    appSubtitle:    'AI-Powered Personal KB',
+    langToggle:     '🌐 日本語',
+    navDashboard:   'Dashboard',
+    navSearch:      'Search',
+    navAsk:         'Ask AI',
+    navAdd:         'Add',
+    navBrowse:      'Browse',
+    navImport:      'Import',
+    sidebarEntries: 'total entries',
+
+    titleDashboard:  'Dashboard',
+    cardRandom:      '🎲 Random Entry',
+    btnShowRandom:   'Show random entry',
+    btnAnother:      '🎲 Another',
+    cardOrganize:    '✨ Organize Suggestions',
+    descOrganize:    'Get AI tips for tagging and organizing your knowledge base.',
+    btnGetSuggestions:'Get Suggestions',
+    btnAnalyzing:    'Analyzing…',
+    statTotalLabel:  'Total Entries',
+
+    titleSearch:   'Semantic Search',
+    labelQuery:    'Query',
+    phQuery:       'What are you looking for?',
+    labelResults:  'Results',
+    btnSearch:     '🔍 Search',
+    btnSearching:  'Searching…',
+    msgNoResults:  'No results for "{q}"',
+
+    titleAsk:        'Ask AI',
+    labelQuestion:   'Your question',
+    phQuestion:      'Ask anything — the AI will search your knowledge base for context…',
+    btnAsk:          '🤖 Ask',
+    btnThinking:     'Thinking…',
+    sourcesLabel:    'Sources ({n} entries referenced):',
+
+    titleAdd:        'Add Entry',
+    labelContent:    'Content',
+    phContent:       'Paste or type the knowledge you want to save…',
+    labelTags:       'Tags',
+    tagsHint:        '(optional, comma-separated)',
+    phTags:          'e.g. python, research, ideas',
+    btnSave:         '✅ Save',
+    btnSaving:       'Saving…',
+    msgSaved:        '✅ Saved (ID: {id})',
+    msgEmptyContent: 'Content cannot be empty.',
+
+    titleBrowse:      'Browse Entries',
+    labelShow:        'Show',
+    btnRefresh:       '↻ Refresh',
+    msgLoading:       'Loading…',
+    msgNoEntries:     'No entries yet. Add some knowledge!',
+    msgDeleteConfirm: 'Delete entry {id}?',
+    msgDeleteFail:    'Delete failed: ',
+
+    titleImport:      'Import',
+    tabURL:           '🔗 URL',
+    tabFile:          '📄 File',
+    tabSummarize:     '📝 Summarize',
+    labelURL:         'URL',
+    labelTagsOpt:     'Tags (optional)',
+    phURLTags:        'e.g. article, web',
+    btnImport:        '📥 Import',
+    btnImporting:     'Importing…',
+    msgImported:      '✅ Imported (ID: {id})',
+    labelFile:        'File (.md / .txt / .csv)',
+    phFileTags:       'e.g. notes, imported',
+    labelCsvColumn:   'CSV column name',
+    labelCsvSep:      'Import each row as a separate entry',
+    msgImportedCount: '✅ {n} entry/entries imported',
+    labelTopic:       'Topic',
+    phTopic:          'Enter a topic to find & summarize…',
+    btnSummarize:     '📝 Summarize',
+    btnSummarizing:   'Summarizing…',
+    msgSourceCount:   '{n} entries referenced',
+  }
+};
+
+/* ═══════════════════════════════════════════════════════
+   言語ユーティリティ
+═══════════════════════════════════════════════════════ */
+let currentLang = localStorage.getItem('kb_lang') || 'ja';
+
+function t(key, vars = {}) {
+  const raw = LANG[currentLang]?.[key] ?? LANG.ja[key] ?? key;
+  return Object.entries(vars).reduce((s, [k, v]) => s.replace(`{${k}}`, v), raw);
+}
+
+function applyLang() {
+  document.title = currentLang === 'ja' ? 'ナレッジベース' : 'Knowledge Base';
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.getElementById('lang-btn').textContent = t('langToggle');
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'ja' ? 'en' : 'ja';
+  localStorage.setItem('kb_lang', currentLang);
+  applyLang();
+  // 動的コンテンツを再描画
+  const active = document.querySelector('.view.active');
+  if (active?.id === 'view-dashboard') loadStats();
+  if (active?.id === 'view-browse')    loadBrowse();
+}
+
+/* ═══════════════════════════════════════════════════════
+   ナビゲーション
+═══════════════════════════════════════════════════════ */
 document.querySelectorAll('.nav-item').forEach(item => {
   item.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
@@ -479,15 +696,15 @@ function onFileChange(input) {
   document.getElementById('csv-opts').style.display = isCsv ? 'block' : 'none';
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   ユーティリティ
+═══════════════════════════════════════════════════════ */
 function esc(s) {
   if (!s) return '';
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
-
 function setBtn(id, html) { document.getElementById(id).innerHTML = html; }
 function disBtn(id, v)    { document.getElementById(id).disabled = v; }
-
 function alert$(id, msg, type) {
   document.getElementById(id).innerHTML = msg
     ? `<div class="alert alert-${type}">${msg}</div>` : '';
@@ -510,28 +727,32 @@ async function api(method, path, body) {
 function metaHtml(e) {
   const parts = [];
   if (e.id)          parts.push(`ID: ${e.id}`);
-  if (e.created_at)  parts.push(`📅 ${new Date(e.created_at).toLocaleDateString('ja-JP')}`);
+  if (e.created_at)  parts.push(`📅 ${new Date(e.created_at).toLocaleDateString(currentLang === 'ja' ? 'ja-JP' : 'en-US')}`);
   if (e.source)      parts.push(`📎 ${esc(e.source)}`);
   if (e.source_type) parts.push(`<span class="badge">${esc(e.source_type)}</span>`);
   if (e.tags)        parts.push(`<span class="badge badge-green">🏷️ ${esc(e.tags)}</span>`);
   return `<div class="r-meta">${parts.join('')}</div>`;
 }
 
-// ── Stats ────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   統計
+═══════════════════════════════════════════════════════ */
 async function loadStats() {
   try {
     const d = await api('GET', '/api/stats');
     document.getElementById('sidebar-count').textContent = d.total_entries;
     const cards = [
-      `<div class="stat-card"><div class="stat-val">${d.total_entries}</div><div class="stat-label">Total Entries</div></div>`,
-      ...Object.entries(d.by_type || {}).map(([t, c]) =>
-        `<div class="stat-card"><div class="stat-val">${c}</div><div class="stat-label">${esc(t)}</div></div>`)
+      `<div class="stat-card"><div class="stat-val">${d.total_entries}</div><div class="stat-label">${t('statTotalLabel')}</div></div>`,
+      ...Object.entries(d.by_type || {}).map(([tp, c]) =>
+        `<div class="stat-card"><div class="stat-val">${c}</div><div class="stat-label">${esc(tp)}</div></div>`)
     ];
     document.getElementById('stats-grid').innerHTML = cards.join('');
   } catch {}
 }
 
-// ── Random ───────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   ランダム
+═══════════════════════════════════════════════════════ */
 async function loadRandom() {
   const c = document.getElementById('random-content');
   try {
@@ -540,28 +761,30 @@ async function loadRandom() {
       <div class="r-content">${esc(e.content)}</div>
       ${metaHtml(e)}
       <div style="margin-top:12px;">
-        <button class="btn btn-ghost btn-sm" onclick="loadRandom()">🎲 Another</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadRandom()">${t('btnAnother')}</button>
       </div>`;
   } catch (err) {
     c.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
   }
 }
 
-// ── Search ────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   検索
+═══════════════════════════════════════════════════════ */
 async function doSearch() {
   const query = document.getElementById('sq').value.trim();
   if (!query) return;
   const top_k = parseInt(document.getElementById('slimit').value);
 
   disBtn('s-btn', true);
-  setBtn('s-btn', '<span class="spinner"></span> Searching…');
+  setBtn('s-btn', `<span class="spinner"></span> ${t('btnSearching')}`);
 
   try {
     const d = await api('POST', '/api/search', { query, top_k });
     const c = document.getElementById('search-results');
 
     if (!d.results?.length) {
-      c.innerHTML = `<div class="empty"><div class="icon">🔍</div><p>No results for "${esc(query)}"</p></div>`;
+      c.innerHTML = `<div class="empty"><div class="icon">🔍</div><p>${t('msgNoResults', {q: esc(query)})}</p></div>`;
       return;
     }
 
@@ -578,24 +801,26 @@ async function doSearch() {
     document.getElementById('search-results').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
   } finally {
     disBtn('s-btn', false);
-    setBtn('s-btn', '🔍 Search');
+    setBtn('s-btn', t('btnSearch'));
   }
 }
 
-// ── Ask AI ────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   AIに質問
+═══════════════════════════════════════════════════════ */
 async function doAsk() {
   const question = document.getElementById('ask-q').value.trim();
   if (!question) return;
 
   disBtn('ask-btn', true);
-  setBtn('ask-btn', '<span class="spinner"></span> Thinking…');
+  setBtn('ask-btn', `<span class="spinner"></span> ${t('btnThinking')}`);
   document.getElementById('ask-result').innerHTML = '';
 
   try {
     const d = await api('POST', '/api/ask', { question });
     const srcHtml = d.sources?.length
       ? `<div style="margin-top:10px;font-size:.78rem;color:var(--dim);">
-           Sources (${d.relevant_count} entries referenced):
+           ${t('sourcesLabel', {n: d.relevant_count})}
            <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;">
              ${d.sources.map(s=>`<span class="badge">${esc(s)}</span>`).join('')}
            </div>
@@ -605,24 +830,26 @@ async function doAsk() {
     document.getElementById('ask-result').innerHTML = `<div class="alert alert-error">${err.message}</div>`;
   } finally {
     disBtn('ask-btn', false);
-    setBtn('ask-btn', '🤖 Ask');
+    setBtn('ask-btn', t('btnAsk'));
   }
 }
 
-// ── Add ───────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   エントリ追加
+═══════════════════════════════════════════════════════ */
 async function doAdd() {
   const content = document.getElementById('add-c').value.trim();
   const tags    = document.getElementById('add-t').value.trim() || null;
 
-  if (!content) { alert$('add-alert', 'Content cannot be empty.', 'error'); return; }
+  if (!content) { alert$('add-alert', t('msgEmptyContent'), 'error'); return; }
 
   disBtn('add-btn', true);
-  setBtn('add-btn', '<span class="spinner"></span> Saving…');
+  setBtn('add-btn', `<span class="spinner"></span> ${t('btnSaving')}`);
   alert$('add-alert', '', '');
 
   try {
     const d = await api('POST', '/api/add', { content, tags });
-    alert$('add-alert', `✅ Saved (ID: ${d.id})`, 'success');
+    alert$('add-alert', t('msgSaved', {id: d.id}), 'success');
     document.getElementById('add-c').value = '';
     document.getElementById('add-t').value = '';
     loadStats();
@@ -630,21 +857,23 @@ async function doAdd() {
     alert$('add-alert', err.message, 'error');
   } finally {
     disBtn('add-btn', false);
-    setBtn('add-btn', '✅ Save');
+    setBtn('add-btn', t('btnSave'));
   }
 }
 
-// ── Browse ────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   一覧
+═══════════════════════════════════════════════════════ */
 async function loadBrowse() {
   const limit = document.getElementById('blimit').value;
   const c = document.getElementById('browse-list');
-  c.innerHTML = '<div style="color:var(--dim);text-align:center;padding:20px;">Loading…</div>';
+  c.innerHTML = `<div style="color:var(--dim);text-align:center;padding:20px;">${t('msgLoading')}</div>`;
 
   try {
     const d = await api('GET', `/api/entries?limit=${limit}`);
 
     if (!d.entries?.length) {
-      c.innerHTML = `<div class="empty"><div class="icon">📚</div><p>No entries yet. Add some knowledge!</p></div>`;
+      c.innerHTML = `<div class="empty"><div class="icon">📚</div><p>${t('msgNoEntries')}</p></div>`;
       return;
     }
 
@@ -662,20 +891,22 @@ async function loadBrowse() {
 }
 
 async function deleteEntry(id) {
-  if (!confirm(`Entry ${id} を削除しますか？`)) return;
+  if (!confirm(t('msgDeleteConfirm', {id}))) return;
   try {
     await api('DELETE', `/api/entries/${id}`);
     document.getElementById(`entry-${id}`)?.remove();
     loadStats();
   } catch (err) {
-    alert('削除失敗: ' + err.message);
+    alert(t('msgDeleteFail') + err.message);
   }
 }
 
-// ── Organize ──────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   整理提案
+═══════════════════════════════════════════════════════ */
 async function doOrganize() {
   disBtn('org-btn', true);
-  setBtn('org-btn', '<span class="spinner"></span> Analyzing…');
+  setBtn('org-btn', `<span class="spinner"></span> ${t('btnAnalyzing')}`);
   document.getElementById('org-result').innerHTML = '';
 
   try {
@@ -685,44 +916,48 @@ async function doOrganize() {
     document.getElementById('org-result').innerHTML = `<div class="alert alert-error" style="margin-top:14px;">${err.message}</div>`;
   } finally {
     disBtn('org-btn', false);
-    setBtn('org-btn', '✨ Get Suggestions');
+    setBtn('org-btn', t('btnGetSuggestions'));
   }
 }
 
-// ── Import URL ────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   URL インポート
+═══════════════════════════════════════════════════════ */
 async function doImportURL() {
   const url  = document.getElementById('imp-url').value.trim();
   const tags = document.getElementById('imp-url-tags').value.trim() || null;
   if (!url) return;
 
   disBtn('url-btn', true);
-  setBtn('url-btn', '<span class="spinner"></span> Importing…');
+  setBtn('url-btn', `<span class="spinner"></span> ${t('btnImporting')}`);
   alert$('url-alert', '', '');
 
   try {
     const d = await api('POST', '/api/import-url', { url, tags });
-    alert$('url-alert', `✅ Imported (ID: ${d.id})`, 'success');
+    alert$('url-alert', t('msgImported', {id: d.id}), 'success');
     document.getElementById('imp-url').value = '';
     loadStats();
   } catch (err) {
     alert$('url-alert', err.message, 'error');
   } finally {
     disBtn('url-btn', false);
-    setBtn('url-btn', '📥 Import');
+    setBtn('url-btn', t('btnImport'));
   }
 }
 
-// ── Import File ───────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   ファイル インポート
+═══════════════════════════════════════════════════════ */
 async function doImportFile() {
   const fileInput = document.getElementById('imp-file');
   if (!fileInput.files[0]) return;
 
-  const tags       = document.getElementById('imp-file-tags').value.trim() || null;
-  const csvColumn  = document.getElementById('csv-col').value.trim();
-  const csvSep     = document.getElementById('csv-sep').checked;
+  const tags      = document.getElementById('imp-file-tags').value.trim() || null;
+  const csvColumn = document.getElementById('csv-col').value.trim();
+  const csvSep    = document.getElementById('csv-sep').checked;
 
   disBtn('file-btn', true);
-  setBtn('file-btn', '<span class="spinner"></span> Importing…');
+  setBtn('file-btn', `<span class="spinner"></span> ${t('btnImporting')}`);
   alert$('file-alert', '', '');
 
   const form = new FormData();
@@ -733,40 +968,45 @@ async function doImportFile() {
 
   try {
     const d = await api('POST', '/api/import-file', form);
-    alert$('file-alert', `✅ ${d.count} entry/entries imported`, 'success');
+    alert$('file-alert', t('msgImportedCount', {n: d.count}), 'success');
     fileInput.value = '';
     loadStats();
   } catch (err) {
     alert$('file-alert', err.message, 'error');
   } finally {
     disBtn('file-btn', false);
-    setBtn('file-btn', '📥 Import');
+    setBtn('file-btn', t('btnImport'));
   }
 }
 
-// ── Summarize ─────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   要約
+═══════════════════════════════════════════════════════ */
 async function doSummarize() {
   const topic = document.getElementById('sum-topic').value.trim();
   if (!topic) return;
 
   disBtn('sum-btn', true);
-  setBtn('sum-btn', '<span class="spinner"></span> Summarizing…');
+  setBtn('sum-btn', `<span class="spinner"></span> ${t('btnSummarizing')}`);
   document.getElementById('sum-result').innerHTML = '';
 
   try {
     const d = await api('POST', '/api/summarize', { topic });
     document.getElementById('sum-result').innerHTML = `
       <div class="ai-box" style="margin-top:14px;">${esc(d.summary)}</div>
-      <div style="margin-top:7px;font-size:.78rem;color:var(--dim);">${d.source_count} entries referenced</div>`;
+      <div style="margin-top:7px;font-size:.78rem;color:var(--dim);">${t('msgSourceCount', {n: d.source_count})}</div>`;
   } catch (err) {
     document.getElementById('sum-result').innerHTML = `<div class="alert alert-error" style="margin-top:14px;">${err.message}</div>`;
   } finally {
     disBtn('sum-btn', false);
-    setBtn('sum-btn', '📝 Summarize');
+    setBtn('sum-btn', t('btnSummarize'));
   }
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+/* ═══════════════════════════════════════════════════════
+   初期化
+═══════════════════════════════════════════════════════ */
+applyLang();
 loadStats();
 </script>
 </body>
